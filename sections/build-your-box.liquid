@@ -1,0 +1,446 @@
+
+<script
+  src="{{ 'build-your-box.js' | asset_url }}"
+  defer="defer"
+></script>
+
+<section
+  class="lb-builder lb-container"
+  data-box-builder
+  data-currency="{{ cart.currency.iso_code | escape }}"
+  data-root="{{ routes.root_url }}"
+  data-cart-url="{{ routes.cart_url }}"
+>
+
+  <!-- Page heading -->
+
+  <div class="lb-builder-heading">
+
+    <span class="lb-eyebrow">
+      A LITTLE SOMETHING, MADE BY YOU
+    </span>
+
+    <h1 class="lb-heading">
+      {{ section.settings.heading | escape }}
+    </h1>
+
+    <p>
+      Pick three of your favourite little things
+      and create a gift that feels truly personal.
+    </p>
+
+  </div>
+
+  <!-- Selection progress -->
+
+  <div class="lb-builder-progress">
+
+    <div class="lb-progress-label">
+      <strong data-selection-count>
+        0 of 3 selected
+      </strong>
+
+      <span data-selection-message aria-live="polite">
+        Choose 3 products
+      </span>
+    </div>
+
+    <progress
+      data-progress-bar
+      value="0"
+      max="3"
+      aria-label="Box selection progress"
+    ></progress>
+
+  </div>
+
+  <!-- Products -->
+
+  {% assign items = section.settings.collection %}
+
+  {% if items == blank %}
+    {% assign items = collections['build-your-box'] %}
+  {% endif %}
+
+  <div class="lb-builder-grid">
+
+    {% for product in items.products limit: 50 %}
+
+      {% assign variant = product.selected_or_first_available_variant %}
+
+      <article
+        class="lb-builder-card"
+        data-product-card
+      >
+
+        <div class="lb-builder-image">
+
+          {% if product.featured_image != blank %}
+
+            {{
+              product.featured_image
+              | image_url: width: 700
+              | image_tag: loading: 'lazy'
+            }}
+
+          {% else %}
+
+            {{ 'product-1' | placeholder_svg_tag }}
+
+          {% endif %}
+
+        </div>
+
+        <div class="lb-builder-info">
+
+          <h2>
+            {{ product.title | escape }}
+          </h2>
+
+          <p class="lb-builder-price">
+            {{ variant.price | money }}
+          </p>
+
+          <button
+            type="button"
+            class="lb-select-button"
+            data-select-product
+            data-variant-id="{{ variant.id }}"
+            data-title="{{ product.title | escape }}"
+            data-price="{{ variant.price }}"
+            data-available="{{ variant.available }}"
+            aria-pressed="false"
+            {% unless variant.available %}
+              disabled
+            {% endunless %}
+          >
+
+            {% if variant.available %}
+              + Select
+            {% else %}
+              Sold out
+            {% endif %}
+
+          </button>
+
+        </div>
+
+      </article>
+
+    {% else %}
+
+      <p>No products available in this collection.</p>
+
+    {% endfor %}
+
+  </div>
+
+  <!-- Box summary -->
+
+  <div class="lb-box-summary">
+
+    <div class="lb-summary-content">
+
+      <h2 class="lb-heading">Your little box</h2>
+
+      <ul data-selected-list>
+        <li>No products selected yet.</li>
+      </ul>
+
+    </div>
+
+    <div class="lb-summary-action">
+
+      <span>Your box total</span>
+
+      <strong data-box-total>
+        {{ 0 | money }}
+      </strong>
+
+      <button
+        type="button"
+        class="lb-button"
+        data-add-box
+        disabled
+      >
+        Add box to cart
+      </button>
+
+      <p data-box-error role="alert" hidden></p>
+
+    </div>
+
+  </div>
+
+</section>
+
+{% stylesheet %}
+
+.lb-builder {
+  padding-top: 60px;
+  padding-bottom: 80px;
+}
+
+.lb-builder-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 40px;
+}
+
+.lb-builder-heading h1 {
+  font-size: clamp(38px, 5vw, 64px);
+  margin: 16px 0;
+}
+
+.lb-builder-heading p {
+  color: #70685f;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.lb-builder-progress {
+  background: #e6ebe0;
+  border-radius: 8px;
+  padding: 22px;
+  margin-bottom: 32px;
+}
+
+.lb-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #43543d;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.lb-builder-progress progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #d0d8ca;
+  appearance: none;
+}
+
+.lb-builder-progress progress::-webkit-progress-bar {
+  background: #d0d8ca;
+}
+
+.lb-builder-progress progress::-webkit-progress-value {
+  background: #43543d;
+  transition: width 0.3s ease;
+}
+
+.lb-builder-progress progress::-moz-progress-bar {
+  background: #43543d;
+}
+
+.lb-builder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.lb-builder-card {
+  border: 2px solid #e1dbd1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.lb-builder-card.is-selected {
+  border-color: #43543d;
+  box-shadow: 0 0 0 2px #dce5d7;
+}
+
+.lb-builder-image {
+  aspect-ratio: 1 / 1;
+  background: #eae3d7;
+  overflow: hidden;
+}
+
+.lb-builder-image img,
+.lb-builder-image svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lb-builder-info {
+  padding: 20px;
+}
+
+.lb-builder-info h2 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  color: #3d3028;
+  margin: 0 0 10px;
+}
+
+.lb-builder-price {
+  font-size: 16px;
+  color: #43543d;
+  margin: 0 0 16px;
+}
+
+.lb-select-button {
+  width: 100%;
+  border: 1px solid #43543d;
+  background: transparent;
+  color: #43543d;
+  padding: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.lb-select-button:hover:not(:disabled) {
+  background: #e6ebe0;
+}
+
+.lb-select-button[aria-pressed="true"] {
+  background: #43543d;
+  color: white;
+}
+
+.lb-select-button[aria-pressed="true"]:hover {
+  background: #34432f;
+}
+
+.lb-select-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lb-select-button:focus-visible {
+  outline: 2px solid #43543d;
+  outline-offset: 3px;
+}
+
+.lb-box-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  background: #eae3d7;
+  border-radius: 10px;
+  padding: 32px;
+  margin-top: 40px;
+}
+
+.lb-summary-content h2 {
+  font-size: 32px;
+  margin: 0 0 20px;
+}
+
+.lb-summary-content ul {
+  padding-left: 20px;
+  color: #70685f;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.lb-summary-action {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.lb-summary-action > span {
+  color: #70685f;
+  font-size: 14px;
+}
+
+.lb-summary-action strong {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  color: #3d3028;
+}
+
+.lb-summary-action .lb-button {
+  min-width: 220px;
+}
+
+.lb-summary-action [role="alert"] {
+  color: #a12626;
+  font-size: 14px;
+}
+
+@media screen and (max-width: 989px) {
+  .lb-builder-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .lb-builder {
+    padding-top: 32px;
+    padding-bottom: 40px;
+  }
+
+  .lb-builder-grid {
+    gap: 12px;
+  }
+
+  .lb-builder-info {
+    padding: 12px;
+  }
+
+  .lb-builder-info h2 {
+    font-size: 16px;
+  }
+
+  .lb-progress-label {
+    font-size: 12px;
+  }
+
+  .lb-box-summary {
+    grid-template-columns: 1fr;
+    padding: 24px;
+    gap: 20px;
+  }
+
+  .lb-summary-action {
+    align-items: stretch;
+  }
+
+  .lb-summary-action .lb-button {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Build Your Box",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Page heading",
+      "default": "Build your own box"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Box product collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Build Your Box"
+    }
+  ]
+}
+{% endschema %}

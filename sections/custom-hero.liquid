@@ -1,0 +1,233 @@
+
+<section class="lb-hero">
+  <div class="lb-hero-inner">
+
+    <div class="lb-hero-content">
+
+      <span class="lb-hero-eyebrow">
+        {{ section.settings.eyebrow | escape }}
+      </span>
+
+      <h1 class="lb-heading lb-hero-title">
+        {{ section.settings.heading | escape }}
+      </h1>
+
+      <p class="lb-hero-description">
+        {{ section.settings.description | escape }}
+      </p>
+
+      <div class="lb-hero-buttons">
+
+        <a
+          href="{{ section.settings.button_link | default: '/pages/build-your-box' }}"
+          class="lb-button"
+        >
+          {{ section.settings.button_text | escape }}
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a
+          href="{{ routes.all_products_collection_url }}"
+          class="lb-button lb-button-outline"
+        >
+          Explore products
+        </a>
+
+      </div>
+
+      <div class="lb-hero-note">
+        Handpicked with love. Made for every occasion.
+      </div>
+
+    </div>
+
+    <div class="lb-hero-image">
+
+      {% if section.settings.hero_image != blank %}
+
+        {{
+          section.settings.hero_image
+          | image_url: width: 1600
+          | image_tag:
+            loading: 'eager',
+            widths: '375, 550, 750, 1100, 1500',
+            sizes: '(min-width: 750px) 50vw, 100vw',
+            class: 'lb-hero-photo'
+        }}
+
+      {% else %}
+
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'lb-hero-placeholder' }}
+
+      {% endif %}
+
+    </div>
+
+  </div>
+</section>
+
+{% stylesheet %}
+
+.lb-hero {
+  background: #f8f5ef;
+  padding: 36px 5%;
+}
+
+.lb-hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1440px;
+  margin: auto;
+  background: #eae3d7;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.lb-hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 64px 10%;
+}
+
+.lb-hero-eyebrow {
+  color: #43543d;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.lb-hero-title {
+  font-size: clamp(42px, 5vw, 76px);
+  line-height: 1.08;
+  margin: 0 0 24px;
+}
+
+.lb-hero-description {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #70685f;
+  max-width: 440px;
+  margin: 0 0 28px;
+}
+
+.lb-hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.lb-hero-note {
+  margin-top: 28px;
+  color: #70685f;
+  font-size: 12px;
+}
+
+.lb-hero-image {
+  position: relative;
+  min-height: 520px;
+  background: #dcd1c0;
+}
+
+.lb-hero-photo,
+.lb-hero-placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+@media screen and (max-width: 989px) {
+  .lb-hero-content {
+    padding: 40px 7%;
+  }
+
+  .lb-hero-image {
+    min-height: 460px;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .lb-hero {
+    padding: 16px 4%;
+  }
+
+  .lb-hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .lb-hero-content {
+    padding: 42px 24px;
+  }
+
+  .lb-hero-title {
+    font-size: 44px;
+  }
+
+  .lb-hero-image {
+    min-height: 340px;
+  }
+
+  .lb-hero-buttons {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .lb-hero-buttons .lb-button {
+    width: 100%;
+  }
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Little Box Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading",
+      "default": "Thoughtful gifting, made personal"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main heading",
+      "default": "Little things. Big feelings."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Celebrate life's little moments with handpicked gifts. Choose three things they will love and create a box that feels uniquely theirs."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Build your box"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Little Box Hero"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,492 @@
+/* The Little Box Co - Global Styles */
+
+:root {
+    --lb-cream: #f8f5ef;
+    --lb-beige: #eae3d7;
+    --lb-green: #43543d;
+    --lb-sage: #87977d;
+    --lb-brown: #3d3028;
+    --lb-muted: #70685f;
+}
+
+/* Global styling */
+
+body {
+    background-color: var(--lb-cream);
+    color: var(--lb-brown);
+}
+
+.lb-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 6%;
+}
+
+/* Typography */
+
+.lb-heading,
+.lb-hero .lb-heading {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    color: var(--lb-brown);
+    letter-spacing: -2px;
+}
+
+/* Primary button */
+
+.lb-button,
+.lb-hero .lb-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: var(--lb-green);
+    color: #ffffff;
+    padding: 16px 26px;
+    border: 1px solid var(--lb-green);
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.lb-button:hover,
+.lb-hero .lb-button:hover {
+    background-color: #34432f;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Secondary button */
+
+.lb-button-outline,
+.lb-hero .lb-button-outline {
+    background-color: transparent;
+    color: var(--lb-green);
+}
+
+.lb-button-outline:hover,
+.lb-hero .lb-button-outline:hover {
+    background-color: var(--lb-green);
+    color: #ffffff;
+}
+
+/* Accessibility */
+
+.lb-button:focus-visible {
+    outline: 2px solid var(--lb-brown);
+    outline-offset: 4px;
+}
+
+.lb-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Mobile responsiveness */
+
+@media screen and (max-width: 749px) {
+    .lb-container {
+        padding: 0 5%;
+    }
+
+    .lb-hero-buttons .lb-button {
+        width: 100%;
+    }
+}
+
+
+/* =========================
+   CUSTOM ANNOUNCEMENT BAR
+========================= */
+
+.utility-bar {
+    background: var(--lb-green);
+    color: #ffffff;
+    border: none;
+}
+
+.announcement-bar__message {
+    color: #ffffff;
+    font-size: 12px;
+    letter-spacing: 1px;
+    padding: 12px 0;
+}
+
+.announcement-bar__link {
+    color: #ffffff;
+}
+
+/* =========================
+   CUSTOM HEADER
+========================= */
+
+.header-wrapper {
+    background: var(--lb-cream);
+    border-bottom: 1px solid #e1dbd1;
+}
+
+.header {
+    max-width: 1440px;
+    padding-left: 5%;
+    padding-right: 5%;
+}
+
+.header__heading-link {
+    text-decoration: none;
+}
+
+.header__heading-link .h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--lb-brown);
+    letter-spacing: -1.2px;
+}
+
+.header__menu-item {
+    color: var(--lb-brown);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 14px 16px;
+    transition: color 0.2s ease;
+}
+
+.header__menu-item:hover {
+    color: var(--lb-green);
+}
+
+.header__menu-item:hover span {
+    text-decoration: none;
+}
+
+.header__active-menu-item {
+    color: var(--lb-green);
+    text-decoration: none;
+}
+
+.header__icon {
+    color: var(--lb-brown);
+}
+
+.header__icon:hover {
+    color: var(--lb-green);
+}
+
+.cart-count-bubble {
+    background: var(--lb-green);
+    color: #ffffff;
+}
+
+/* Highlight Build Your Box */
+
+.header__inline-menu a[href="/pages/build-your-box"] {
+    background: var(--lb-green);
+    color: #ffffff;
+    border-radius: 4px;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+
+.header__inline-menu a[href="/pages/build-your-box"] span {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.header__inline-menu a[href="/pages/build-your-box"]:hover {
+    background: #34432f;
+}
+
+/* =========================
+   MOBILE NAVIGATION
+========================= */
+
+.menu-drawer {
+    background: var(--lb-cream);
+}
+
+.menu-drawer__navigation {
+    padding: 24px 0;
+}
+
+.menu-drawer__menu-item {
+    font-size: 17px;
+    color: var(--lb-brown);
+    padding: 18px 28px;
+}
+
+.menu-drawer__menu-item:hover,
+.menu-drawer__menu-item--active {
+    background: #e6ebe0;
+    color: var(--lb-green);
+}
+
+.menu-drawer a[href="/pages/build-your-box"] {
+    background: var(--lb-green);
+    color: #ffffff;
+    margin: 10px 20px;
+    border-radius: 5px;
+    width: auto;
+}
+
+.menu-drawer a[href="/pages/build-your-box"]:hover {
+    background: #34432f;
+    color: #ffffff;
+}
+
+.menu-drawer__utility-links {
+    background: #eae3d7;
+}
+
+.menu-drawer__account {
+    color: var(--lb-brown);
+}
+
+@media screen and (max-width: 749px) {
+    .header__heading-link .h2 {
+        font-size: 22px;
+        letter-spacing: -0.8px;
+    }
+
+    .header {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .announcement-bar__message {
+        font-size: 10px;
+        letter-spacing: 0.5px;
+    }
+}
+
+
+/* =========================
+   GROUPED GIFT BOX CART
+========================= */
+
+.cart-items .lb-cart-box-row {
+    display: table-row;
+    border: none;
+}
+
+.cart-items .lb-cart-box-row>td {
+    display: table-cell;
+    padding: 16px 0 24px;
+    width: 100%;
+}
+
+.lb-cart-box {
+    background: #f0f3eb;
+    border: 1px solid #c5d0be;
+    border-radius: 10px;
+    padding: 28px;
+    margin-bottom: 16px;
+}
+
+.lb-cart-box-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid #c5d0be;
+    padding-bottom: 20px;
+}
+
+.lb-cart-box-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: #43543d;
+}
+
+.lb-cart-box-header h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    color: #3d3028;
+    margin: 8px 0;
+}
+
+.lb-cart-box-header p {
+    color: #70685f;
+    font-size: 13px;
+    margin: 0;
+}
+
+.lb-cart-box-badge {
+    background: #43543d;
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.lb-cart-box-products {
+    padding: 8px 0;
+}
+
+.lb-cart-box-product {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 0;
+}
+
+.lb-cart-box-product:not(:last-child) {
+    border-bottom: 1px solid #dce3d6;
+}
+
+.lb-cart-box-image {
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #eae3d7;
+}
+
+.lb-cart-box-image img,
+.lb-cart-box-image svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.lb-cart-box-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.lb-cart-box-details a {
+    font-family: Georgia, serif;
+    color: #3d3028;
+    text-decoration: none;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.lb-cart-box-details a:hover {
+    text-decoration: underline;
+}
+
+.lb-cart-box-details p {
+    font-size: 13px;
+    color: #70685f;
+    margin: 5px 0 0;
+}
+
+.lb-cart-box-price {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    gap: 5px;
+    font-size: 15px;
+    color: #43543d;
+}
+
+.lb-cart-box-price s {
+    color: #70685f;
+    font-size: 12px;
+}
+
+.lb-cart-box-bottom {
+    border-top: 1px solid #c5d0be;
+    padding-top: 20px;
+}
+
+.lb-cart-box-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #43543d;
+    font-size: 16px;
+}
+
+.lb-cart-box-total strong {
+    font-family: Georgia, serif;
+    font-size: 26px;
+}
+
+.lb-remove-box {
+    border: none;
+    background: transparent;
+    color: #a12626;
+    font-size: 13px;
+    padding: 0;
+    margin-top: 16px;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.lb-remove-box:hover {
+    color: #741818;
+}
+
+.lb-remove-box:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.lb-cart-box-error {
+    color: #a12626;
+    font-size: 13px;
+}
+
+/* Mobile responsive cart */
+
+@media screen and (max-width: 749px) {
+
+    .cart-items .lb-cart-box-row {
+        display: block;
+        width: 100%;
+    }
+
+    .cart-items .lb-cart-box-row>td {
+        display: block;
+        width: 100%;
+        padding: 10px 0;
+    }
+
+    .lb-cart-box {
+        padding: 16px;
+    }
+
+    .lb-cart-box-header h2 {
+        font-size: 22px;
+    }
+
+    .lb-cart-box-header {
+        flex-wrap: wrap;
+    }
+
+    .lb-cart-box-product {
+        gap: 12px;
+    }
+
+    .lb-cart-box-image {
+        width: 60px;
+        height: 60px;
+    }
+
+    .lb-cart-box-details a {
+        font-size: 15px;
+    }
+
+    .lb-cart-box-details p {
+        font-size: 11px;
+    }
+
+    .lb-cart-box-price {
+        font-size: 13px;
+    }
+
+    .lb-cart-box-total strong {
+        font-size: 22px;
+    }
+}

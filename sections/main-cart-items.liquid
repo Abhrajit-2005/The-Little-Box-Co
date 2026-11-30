@@ -24,6 +24,7 @@
 {%- endunless -%}
 
 <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'grouped-cart.js' | asset_url }}" defer="defer"></script>
 
 <cart-items
   class="gradient color-{{ section.settings.color_scheme }} isolate{% if cart == empty %} is-empty{% else %} section-{{ section.id }}-padding{% endif %}"
@@ -80,8 +81,191 @@
                 </tr>
               </thead>
 
+              
               <tbody>
+
+                {% assign processed_boxes = '|' %}
+                {% assign box_number = 0 %}
+
                 {%- for item in cart.items -%}
+
+                  {% assign box_id = item.properties['_box_id'] %}
+
+                  {% if box_id != blank %}
+
+                    {% assign box_token = box_id | prepend: '|' | append: '|' %}
+
+                    {% unless processed_boxes contains box_token %}
+
+                      {% assign processed_boxes = processed_boxes
+                        | append: box_id
+                        | append: '|'
+                      %}
+
+                      {% assign box_number = box_number | plus: 1 %}
+                      {% assign box_total = 0 %}
+                      {% assign box_count = 0 %}
+
+                      {% for box_item in cart.items %}
+
+                        {% if box_item.properties['_box_id'] == box_id %}
+
+                          {% assign box_total = box_total
+                            | plus: box_item.final_line_price
+                          %}
+
+                          {% assign box_count = box_count
+                            | plus: box_item.quantity
+                          %}
+
+                        {% endif %}
+
+                      {% endfor %}
+
+                      <tr class="lb-cart-box-row">
+
+                        <td colspan="5">
+
+                          <div
+                            class="lb-cart-box"
+                            data-gift-box
+                            data-box-id="{{ box_id | escape }}"
+                          >
+
+                            <div class="lb-cart-box-header">
+
+                              <div>
+
+                                <span class="lb-cart-box-label">
+                                  THOUGHTFULLY TOGETHER
+                                </span>
+
+                                <h2>
+                                  Personalised Gift Box {{ box_number }}
+                                </h2>
+
+                                <p>{{ box_count }} handpicked products</p>
+
+                              </div>
+
+                              <span class="lb-cart-box-badge">
+                                Gift Box
+                              </span>
+
+                            </div>
+
+                            <div class="lb-cart-box-products">
+
+                              {% for box_item in cart.items %}
+
+                                {% if box_item.properties['_box_id'] == box_id %}
+
+                                  <div class="lb-cart-box-product">
+
+                                    <div class="lb-cart-box-image">
+
+                                      {% if box_item.image %}
+
+                                        {{
+                                          box_item.image
+                                          | image_url: width: 160
+                                          | image_tag: loading: 'lazy'
+                                        }}
+
+                                      {% else %}
+
+                                        {{ 'product-1' | placeholder_svg_tag }}
+
+                                      {% endif %}
+
+                                    </div>
+
+                                    <div class="lb-cart-box-details">
+
+                                      <a href="{{ box_item.url }}">
+
+                                        {{ box_item.product.title | escape }}
+
+                                      </a>
+
+                                      {% unless box_item.product.has_only_default_variant %}
+
+                                        <p>
+                                          {{ box_item.variant.title | escape }}
+                                        </p>
+
+                                      {% endunless %}
+
+                                      <p>
+                                        Quantity: {{ box_item.quantity }}
+                                      </p>
+
+                                    </div>
+
+                                    <div class="lb-cart-box-price">
+
+                                      {% if box_item.original_line_price != box_item.final_line_price %}
+
+                                        <s>
+                                          {{ box_item.original_line_price | money }}
+                                        </s>
+
+                                      {% endif %}
+
+                                      <strong>
+                                        {{ box_item.final_line_price | money }}
+                                      </strong>
+
+                                    </div>
+
+                                  </div>
+
+                                {% endif %}
+
+                              {% endfor %}
+
+                            </div>
+
+                            <div class="lb-cart-box-bottom">
+
+                              <div class="lb-cart-box-total">
+
+                                <span>Box total</span>
+
+                                <strong>{{ box_total | money }}</strong>
+
+                              </div>
+
+                              <button
+                                type="button"
+                                class="lb-remove-box"
+                                data-remove-box
+                                data-box-id="{{ box_id | escape }}"
+                                data-root="{{ routes.root_url }}"
+                              >
+                                Remove entire box
+                              </button>
+
+                              <p
+                                class="lb-cart-box-error"
+                                data-box-error
+                                role="alert"
+                                hidden
+                              ></p>
+
+                            </div>
+
+                          </div>
+
+                        </td>
+
+                      </tr>
+
+                    {% endunless %}
+
+                    {% continue %}
+
+                  {% endif %}
                   <tr
                     class="cart-item {% if item.parent_relationship.parent != null %}cart-item__nested-line{% endif %}"
                     id="CartItem-{{ item.index | plus: 1 }}"
@@ -267,7 +451,7 @@
                                 data-quantity-variant-id="{{ item.variant.id }}"
                                 data-quantity-line-key="{{ item.key }}"
                                 type="number"
-                                name="updates[]"
+                                name="updates[{{ item.key }}]"
                                 value="{{ item.quantity }}"
                                 data-cart-quantity="{{ cart | item_count_for_variant: item.variant.id }}"
                                 min="0"

@@ -1,0 +1,298 @@
+
+<footer class="lb-footer">
+
+  <div class="lb-container">
+
+    <div class="lb-footer-grid">
+
+      <!-- Brand information -->
+
+      <div class="lb-footer-brand">
+
+        <a href="{{ routes.root_url }}"
+           class="lb-footer-logo">
+          the little box co.
+        </a>
+
+        <p class="lb-footer-tagline">
+          Little things. Big feelings.
+        </p>
+
+        <p>
+          Thoughtfully curated gifts for life's
+          little moments. Made personal,
+          shared with love.
+        </p>
+
+      </div>
+
+      <!-- Navigation -->
+
+      <div class="lb-footer-links">
+
+        <h3>Explore</h3>
+
+        <a href="{{ routes.root_url }}">Home</a>
+
+        <a href="/collections/build-your-box">
+          Shop all
+        </a>
+
+        <a href="/pages/build-your-box">
+          Build Your Box
+        </a>
+
+      </div>
+
+      <!-- Customer support -->
+
+      <div class="lb-footer-links">
+
+        <h3>Here to help</h3>
+
+        <a href="/pages/contact">Contact us</a>
+
+        {% for policy in shop.policies %}
+
+          {% if policy != blank %}
+
+            <a href="{{ policy.url }}">
+              {{ policy.title | escape }}
+            </a>
+
+          {% endif %}
+
+        {% endfor %}
+
+      </div>
+
+      <!-- Newsletter -->
+
+      <div class="lb-footer-newsletter">
+
+        <h3>Stay in the little loop</h3>
+
+        <p>
+          Gift inspiration, little updates
+          and thoughtful surprises.
+        </p>
+
+        {% form 'customer' %}
+
+          <input
+            type="hidden"
+            name="contact[tags]"
+            value="newsletter"
+          >
+
+          <div class="lb-newsletter-field">
+
+            <input
+              type="email"
+              name="contact[email]"
+              value="{{ form.email | escape }}"
+              placeholder="Your email address"
+              aria-label="Email address"
+              autocomplete="email"
+              required
+            >
+
+            <button
+              type="submit"
+              aria-label="Subscribe to newsletter"
+            >
+              &rarr;
+            </button>
+
+          </div>
+
+          {% if form.posted_successfully? %}
+
+            <p role="status">
+              You're on the list. Thank you!
+            </p>
+
+          {% endif %}
+
+          {% if form.errors %}
+
+            <div role="alert">
+              {{ form.errors | default_errors }}
+            </div>
+
+          {% endif %}
+
+        {% endform %}
+
+      </div>
+
+    </div>
+
+    <div class="lb-footer-bottom">
+
+      <span>
+        &copy; {{ 'now' | date: '%Y' }}
+        {{ shop.name | escape }}.
+        All rights reserved.
+      </span>
+
+      <span>
+        Little things. Thoughtfully together.
+      </span>
+
+    </div>
+
+  </div>
+
+</footer>
+
+{% stylesheet %}
+
+.lb-footer {
+  background: #43543d;
+  color: #f8f5ef;
+  padding: 64px 0 24px;
+}
+
+.lb-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr 1.4fr;
+  gap: 40px;
+}
+
+.lb-footer-logo {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.lb-footer h3 {
+  color: #ffffff;
+  font-size: 16px;
+  margin: 0 0 20px;
+}
+
+.lb-footer p {
+  color: #e6ebe0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.lb-footer-tagline {
+  font-family: Georgia, serif;
+  font-size: 18px !important;
+}
+
+.lb-footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.lb-footer-links a {
+  color: #e6ebe0;
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.lb-footer-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.lb-newsletter-field {
+  display: flex;
+  border: 1px solid #a6b49d;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.lb-newsletter-field input {
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  padding: 14px;
+  width: 100%;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.lb-newsletter-field input::placeholder {
+  color: #d6dfd1;
+}
+
+.lb-newsletter-field input:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -3px;
+}
+
+.lb-newsletter-field button {
+  border: none;
+  background: #f8f5ef;
+  color: #43543d;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.lb-newsletter-field button:hover {
+  background: #dcd1c0;
+}
+
+.lb-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid #87977d;
+  margin-top: 48px;
+  padding-top: 24px;
+  color: #e6ebe0;
+  font-size: 12px;
+}
+
+@media screen and (max-width: 989px) {
+  .lb-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .lb-footer {
+    padding-top: 40px;
+  }
+
+  .lb-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 20px;
+  }
+
+  .lb-footer-brand,
+  .lb-footer-newsletter {
+    grid-column: 1 / -1;
+  }
+
+  .lb-footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Little Box Footer",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "settings": [],
+  "presets": [
+    {
+      "name": "Little Box Footer"
+    }
+  ]
+}
+{% endschema %}

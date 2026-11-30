@@ -1,0 +1,165 @@
+
+<section class="lb-steps">
+
+  <div class="lb-container">
+
+    <div class="lb-steps-heading">
+      <span class="lb-eyebrow">MADE WITH LOVE</span>
+
+      <h2 class="lb-heading">
+        Make it yours in three little steps
+      </h2>
+
+      <p>Thoughtful gifting has never been easier.</p>
+    </div>
+
+    <div class="lb-steps-grid">
+
+      {% for block in section.blocks %}
+
+        <div class="lb-step" {{ block.shopify_attributes }}>
+
+          <span class="lb-step-number">
+            0{{ forloop.index }}
+          </span>
+
+          <h3>{{ block.settings.title | escape }}</h3>
+
+          <p>{{ block.settings.description | escape }}</p>
+
+        </div>
+
+      {% endfor %}
+
+    </div>
+
+    <a href="/pages/build-your-box" class="lb-button">
+      Let's build a box &rarr;
+    </a>
+
+  </div>
+
+</section>
+
+{% stylesheet %}
+
+.lb-steps {
+  background: #e6ebe0;
+  text-align: center;
+  padding: 80px 0;
+}
+
+.lb-steps-heading h2 {
+  font-size: clamp(32px, 4vw, 48px);
+  margin: 16px 0;
+}
+
+.lb-steps-heading p {
+  color: #70685f;
+}
+
+.lb-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  margin: 48px 0;
+}
+
+.lb-step {
+  padding: 32px 24px;
+  border: 1px solid #c5d0be;
+  border-radius: 8px;
+}
+
+.lb-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #43543d;
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+
+.lb-step h3 {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  color: #3d3028;
+  margin: 20px 0 12px;
+}
+
+.lb-step p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #70685f;
+}
+
+@media screen and (max-width: 749px) {
+  .lb-steps {
+    padding: 48px 0;
+  }
+
+  .lb-steps-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 30px 0;
+  }
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Little Box Steps",
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Little Box Steps",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "title": "Pick your favourites",
+            "description": "Choose any three products from our handpicked collection."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Build your box",
+            "description": "Bring your favourite little things together in one personalised gift."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Share the joy",
+            "description": "Make someone's day with a thoughtful gift made just for them."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

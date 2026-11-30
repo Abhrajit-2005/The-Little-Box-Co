@@ -1,99 +1,367 @@
-# Dawn
+# The Little Box Co. – Custom Shopify Storefront
 
-[![Build status](https://github.com/shopify/dawn/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Shopify/dawn/actions/workflows/ci.yml?query=branch%3Amain)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?color=informational)](/.github/CONTRIBUTING.md)
+A custom Shopify gifting storefront that allows customers to create personalised gift boxes by selecting three products from a curated collection.
 
-[Getting started](#getting-started) |
-[Staying up to date with Dawn changes](#staying-up-to-date-with-dawn-changes) |
-[Developer tools](#developer-tools) |
-[Contributing](#contributing) |
-[Code of conduct](#code-of-conduct) |
-[Theme Store submission](#theme-store-submission) |
-[License](#license)
+The project is built on Shopify's Dawn theme using Liquid, Vanilla JavaScript, CSS and Shopify's native Ajax Cart API, without relying on any third-party applications.
 
-Dawn represents a HTML-first, JavaScript-only-as-needed approach to theme development. It's Shopify's first source available theme with performance, flexibility, and [Online Store 2.0 features](https://www.shopify.com/partners/blog/shopify-online-store) built-in and acts as a reference for building Shopify themes.
+## Live Demo
 
-* **Web-native in its purest form:** Themes run on the [evergreen web](https://www.w3.org/2001/tag/doc/evergreen-web/). We leverage the latest web browsers to their fullest, while maintaining support for the older ones through progressive enhancement—not polyfills.
-* **Lean, fast, and reliable:** Functionality and design defaults to “no” until it meets this requirement. Code ships on quality. Themes must be built with purpose. They shouldn’t support each and every feature in Shopify.
-* **Server-rendered:** HTML must be rendered by Shopify servers using Liquid. Business logic and platform primitives such as translations and money formatting don’t belong on the client. Async and on-demand rendering of parts of the page is OK, but we do it sparingly as a progressive enhancement.
-* **Functional, not pixel-perfect:** The Web doesn’t require each page to be rendered pixel-perfect by each browser engine. Using semantic markup, progressive enhancement, and clever design, we ensure that themes remain functional regardless of the browser.
+**Storefront:** https://the-little-box-co-wcuacthe.myshopify.com
 
-You can find a more detailed version of our theme code principles in the [contribution guide](https://github.com/Shopify/dawn/blob/main/.github/CONTRIBUTING.md#theme-code-principles).
+**Build Your Box:** https://the-little-box-co-wcuacthe.myshopify.com/pages/build-your-box
 
-## Getting started
-We recommend using Dawn as a starting point for theme development. [Learn more on Shopify.dev](https://shopify.dev/themes/getting-started/create).
+---
 
-> If you're building a theme for the Shopify Theme Store, then you can use Dawn as a starting point. However, the theme that you submit needs to be [substantively different from Dawn](https://shopify.dev/themes/store/requirements#uniqueness) so that it provides added value for merchants. Learn about the [ways that you can use Dawn](https://shopify.dev/themes/tools/dawn#ways-to-use-dawn).
+## Project Overview
 
-Please note that the main branch may include code for features not yet released. The "stable" version of Dawn is available in the theme store.
+The Little Box Co. is a personalised gifting platform designed to provide customers with a simple, interactive and seamless shopping experience.
 
-## Staying up to date with Dawn changes
+The primary objective of this project is to implement a custom gift box builder where customers can select exactly three products, add them to their cart with a single click, and view them together as one personalised gift box.
 
-Say you're building a new theme off Dawn but you still want to be able to pull in the latest changes, you can add a remote `upstream` pointing to this Dawn repository.
+The storefront follows a minimal design approach with warm colours, elegant typography and responsive layouts.
 
-1. Navigate to your local theme folder.
-2. Verify the list of remotes and validate that you have both an `origin` and `upstream`:
-```sh
-git remote -v
+## Features
+
+### Custom Storefront
+
+- Custom homepage with hero banner
+- Featured product collection
+- Custom announcement bar
+- Responsive header and navigation
+- Custom footer
+- Consistent brand colours and typography
+- Mobile-friendly design
+
+### Build Your Box
+
+- Interactive product selection interface
+- Selection of exactly three products
+- Real-time product selection counter
+- Dynamic total price calculation
+- Product selection and deselection
+- Prevention of selecting more than three products
+- Single-click addition of all selected products to the cart
+- Product availability handling
+
+### Grouped Cart
+
+- Displays selected products as a single personalised gift box
+- Supports multiple independent gift boxes
+- Supports identical gift boxes without merging them
+- Displays individual product prices and combined box total
+- Removes an entire gift box with a single click
+- Prevents individual quantity modification within gift boxes
+- Supports separately purchased products
+- Preserves Shopify's native checkout functionality
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Shopify | E-commerce platform |
+| Dawn Theme | Base storefront theme |
+| Liquid | Server-side templating |
+| HTML5 | Page structure |
+| CSS3 | Styling and responsive design |
+| Vanilla JavaScript | Interactive functionality |
+| Shopify Ajax Cart API | Cart operations |
+| Shopify CLI | Local development and deployment |
+| Git & GitHub | Version control |
+
+## Project Structure
+
+```text
+little-box-co/
+│
+├── assets/
+│   ├── little-box.css
+│   ├── build-your-box.js
+│   ├── grouped-cart.js
+│   └── ...
+│
+├── sections/
+│   ├── custom-hero.liquid
+│   ├── little-box-products.liquid
+│   ├── little-box-steps.liquid
+│   ├── little-box-footer.liquid
+│   ├── build-your-box.liquid
+│   ├── main-cart-items.liquid
+│   ├── main-cart-footer.liquid
+│   ├── header-group.json
+│   └── footer-group.json
+│
+├── templates/
+│   ├── index.json
+│   ├── page.build-your-box.json
+│   ├── cart.json
+│   └── ...
+│
+├── config/
+├── layout/
+├── locales/
+├── snippets/
+├── .gitignore
+└── README.md
 ```
-3. If you don't see an `upstream`, you can add one that points to Shopify's Dawn repository:
-```sh
-git remote add upstream https://github.com/Shopify/dawn.git
+
+## Core Implementation
+
+### 1. Product Selection
+
+The Build Your Box page dynamically displays products from a Shopify collection.
+
+JavaScript manages the selected products using a Map data structure, allowing customers to select and deselect products efficiently.
+
+The Add Box to Cart button remains disabled until exactly three products have been selected.
+
+### 2. Single-Click Add to Cart
+
+Once three products are selected, a unique box identifier is generated.
+
+All selected product variants are added to the cart using a single request to Shopify's Ajax Cart API.
+
+```javascript
+POST /cart/add.js
 ```
-4. Pull in the latest Dawn changes into your repository:
-```sh
-git fetch upstream
-git pull upstream main
+
+Each product is associated with private line item properties:
+
+```javascript
+properties: {
+  "_box_id": boxId,
+  "_box_name": "Personalised Gift Box"
+}
 ```
 
-## Developer tools
+The shared `_box_id` allows products belonging to the same gift box to be identified and grouped together.
 
-There are a number of really useful tools that the Shopify Themes team uses during development. Dawn is already set up to work with these tools.
+### 3. Grouped Cart Rendering
 
-### Shopify CLI
+The cart template uses Shopify Liquid to identify products with matching `_box_id` values.
 
-[Shopify CLI](https://github.com/Shopify/shopify-cli) helps you build Shopify themes faster and is used to automate and enhance your local development workflow. It comes bundled with a suite of commands for developing Shopify themes—everything from working with themes on a Shopify store (e.g. creating, publishing, deleting themes) or launching a development server for local theme development.
+Products belonging to the same gift box are displayed inside a single grouped container.
 
-You can follow this [quick start guide for theme developers](https://shopify.dev/docs/themes/tools/cli) to get started.
+Each gift box displays:
 
-### Theme Check
+- Gift box name
+- Number of selected products
+- Product images
+- Product names
+- Individual product prices
+- Product quantities
+- Combined box total
+- Remove entire box button
 
-We recommend using [Theme Check](https://github.com/shopify/theme-check) as a way to validate and lint your Shopify themes.
+Products without a box identifier continue to use Dawn's native cart rendering.
 
-We've added Theme Check to Dawn's [list of VS Code extensions](/.vscode/extensions.json) so if you're using Visual Studio Code as your code editor of choice, you'll be prompted to install the [Theme Check VS Code](https://marketplace.visualstudio.com/items?itemName=Shopify.theme-check-vscode) extension upon opening VS Code after you've forked and cloned Dawn.
+### 4. Entire-Box Removal
 
-You can also run it from a terminal with the following Shopify CLI command:
+When a customer clicks Remove Entire Box, JavaScript retrieves the latest cart contents using:
+
+```text
+GET /cart.js
+```
+
+All line items belonging to the selected gift box are identified using their shared `_box_id`.
+
+Their quantities are then set to zero through a single request:
+
+```text
+POST /cart/update.js
+```
+
+Unique line item keys are used instead of variant IDs to ensure that removing one gift box does not affect other boxes containing the same products.
+
+### 5. Multiple Gift Box Support
+
+Each newly created gift box receives a unique identifier.
+
+This allows customers to:
+
+- Add multiple gift boxes to the same cart
+- Create gift boxes containing identical products
+- Remove a specific gift box independently
+- Purchase individual products alongside gift boxes
+
+## Application Workflow
+
+```mermaid
+flowchart TD
+    A[Visit Storefront] --> B[Open Build Your Box]
+    B --> C[Select Products]
+    C --> D{Exactly 3 Products?}
+    D -- No --> C
+    D -- Yes --> E[Enable Add Box to Cart]
+    E --> F[Generate Unique Box ID]
+    F --> G[Send Single Cart API Request]
+    G --> H[Redirect to Cart]
+    H --> I[Group Products Using Box ID]
+    I --> J{Customer Action}
+    J --> K[Continue Shopping]
+    J --> L[Remove Entire Box]
+    J --> M[Proceed to Checkout]
+    L --> N[Update Cart]
+    N --> H
+```
+
+## Shopify APIs Used
+
+| Endpoint | Method | Description |
+|---|---|---|
+| `/cart/add.js` | POST | Add selected products in a single request |
+| `/cart.js` | GET | Retrieve current cart contents |
+| `/cart/update.js` | POST | Update or remove multiple cart items |
+
+## Local Development Setup
+
+### Prerequisites
+
+Ensure the following tools are installed:
+
+- Node.js
+- npm
+- Git
+- Shopify CLI
+- Access to a Shopify development store
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/the-little-box-co-shopify.git
+```
+
+### Step 2: Navigate to the Project Directory
+
+```bash
+cd the-little-box-co-shopify
+```
+
+### Step 3: Install Shopify CLI
+
+```bash
+npm install -g @shopify/cli@latest
+```
+
+### Step 4: Start the Development Server
+
+```bash
+shopify theme dev --store the-little-box-co-wcuacthe.myshopify.com
+```
+
+Authenticate using an authorised Shopify account when prompted.
+
+Open the local preview URL provided by Shopify CLI.
+
+```text
+http://127.0.0.1:9292
+```
+
+### Step 5: Validate the Theme
 
 ```bash
 shopify theme check
 ```
 
-### Continuous Integration
+## Shopify Store Configuration
 
-Dawn uses [GitHub Actions](https://github.com/features/actions) to maintain the quality of the theme. [This is a starting point](https://github.com/Shopify/dawn/blob/main/.github/workflows/ci.yml) and what we suggest to use in order to ensure you're building better themes. Feel free to build off of it!
+The following Shopify resources are required for the gift box builder:
 
-#### Shopify/lighthouse-ci-action
+- A collection with the handle `build-your-box`
+- Products assigned to the collection
+- A page with the handle `build-your-box`
+- The `page.build-your-box` theme template assigned to the page
+- Navigation links configured through Shopify Admin
+- Cart type configured as Page
 
-We love fast websites! Which is why we created [Shopify/lighthouse-ci-action](https://github.com/Shopify/lighthouse-ci-action). This runs a series of [Google Lighthouse](https://developers.google.com/web/tools/lighthouse) audits for the home, product and collections pages on a store to ensure code that gets added doesn't degrade storefront performance over time.
+Product data, collections, pages and navigation are managed through Shopify Admin and are not included entirely within the theme source code.
 
-#### Shopify/theme-check-action
+## Deployment
 
-Dawn runs [Theme Check](#Theme-Check) on every commit via [Shopify/theme-check-action](https://github.com/Shopify/theme-check-action).
+The storefront is deployed using Shopify CLI.
 
-## Contributing
+To view available themes:
 
-Want to make commerce better for everyone by contributing to Dawn? We'd love your help! Please read our [contributing guide](https://github.com/Shopify/dawn/blob/main/.github/CONTRIBUTING.md) to learn about our development process, how to propose bug fixes and improvements, and how to build for Dawn.
+```bash
+shopify theme list
+```
 
-## Code of conduct
+To deploy changes to an existing theme:
 
-All developers who wish to contribute through code or issues, please first read our [Code of Conduct](https://github.com/Shopify/dawn/blob/main/.github/CODE_OF_CONDUCT.md).
+```bash
+shopify theme push --theme YOUR_THEME_ID
+```
 
-## Theme Store submission
+The final custom theme is published on the Shopify development store.
 
-The [Shopify Theme Store](https://themes.shopify.com/) is the place where Shopify merchants find the themes that they'll use to showcase and support their business. As a theme partner, you can create themes for the Shopify Theme Store and reach an international audience of an ever-growing number of entrepreneurs.
+## Testing
 
-Ensure that you follow the list of [theme store requirements](https://shopify.dev/themes/store/requirements) if you're interested in becoming a [Shopify Theme Partner](https://themes.shopify.com/services/themes/guidelines) and building themes for the Shopify platform.
+The following functionalities were manually tested during development:
 
-## License
+| Test Case | Status |
+|---|---|
+| Homepage rendering | Passed |
+| Navigation functionality | Passed |
+| Product selection | Passed |
+| Product deselection | Passed |
+| Three-product selection limit | Passed |
+| Dynamic price calculation | Passed |
+| Single-click add to cart | Passed |
+| Grouped cart rendering | Passed |
+| Multiple gift boxes | Passed |
+| Identical gift boxes | Passed |
+| Entire-box removal | Passed |
+| Independent box removal | Passed |
+| Individual product handling | Passed |
+| Cart total calculation | Passed |
+| Mobile responsiveness | Passed |
+| Native checkout integration | Passed |
+| Published storefront functionality | Passed |
 
-Copyright (c) 2021-present Shopify Inc. See [LICENSE](/LICENSE.md) for further details.
+## Technical Decisions
+
+### No Third-Party Applications
+
+The entire gift box functionality is implemented using Shopify's native APIs, Liquid and Vanilla JavaScript.
+
+This avoids additional application dependencies and provides greater control over the storefront experience.
+
+### Unique Gift Box Identifiers
+
+Unique identifiers ensure that each gift box is treated independently, even when multiple boxes contain identical products.
+
+### Native Shopify Checkout
+
+Instead of creating a separate checkout system, the project preserves Shopify's native checkout, inventory management and pricing mechanisms.
+
+### Responsive Design
+
+Custom CSS and media queries ensure that the storefront and gift box builder remain usable across desktop, tablet and mobile devices.
+
+## Known Limitations
+
+- Gift boxes are grouped at the storefront presentation level.
+- Shopify internally maintains individual product line items rather than a native bundle product.
+- Gift box integrity is enforced through the storefront interface rather than backend-level validation.
+- Access to the development storefront may require a storefront password.
+
+## Future Improvements
+
+- Custom gift messages
+- Gift wrapping options
+- Product recommendations
+- Configurable gift box sizes
+- Backend-level bundle validation
+- Automated testing
+- Advanced accessibility improvements
+
+## Acknowledgements
+
+- Shopify
+- Shopify Dawn Theme
+- Shopify Developer Documentation
+
+## Author
+
+**Abhrajit Chatterjee**
+
+Developed as part of a Shopify Web Development Assignment.

@@ -1,0 +1,14 @@
+{
+    "sections": {
+        "box_builder": {
+            "type": "build-your-box",
+            "settings": {
+                "heading": "Build your own box",
+                "collection": "build-your-box"
+            }
+        }
+    },
+    "order": [
+        "box_builder"
+    ]
+}
